@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>深海乐章 · 生息如梦</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <!-- 全局高清动态海底背景容器 -->
+    <div class="deep-sea-bg" id="seaBg">
+      <!-- 高清海面动态背景 -->
+      <div class="bg-video"></div>
+      <!-- 高清海洋生物层 -->
+      <div class="sea-creatures-layer"></div>
+    </div>
+
+    <!-- 主页面容器：横屏左右分栏，竖屏上下堆叠 -->
+    <div class="main-wrap">
+      <!-- 左侧：封面、歌曲信息、上传 -->
+      <section class="left-panel">
+        <div class="cover-wrap">
+          <img id="mainCover" class="song-cover" src="assets/cover.jpg" alt="歌曲封面">
+          <label class="cover-upload-label">更换封面
+            <input type="file" id="coverUpload" accept="image/*" hidden>
+          </label>
+        </div>
+        <div class="left-song-title">
+          <h2 id="leftSongName">生息如梦 La vita e sogno</h2>
+          <p id="leftArtist">HOYO-MiX</p>
+          <div class="tag-group">
+            <span class="tag">高品质</span>
+            <span class="tag">3D环绕</span>
+            <span class="tag">伴奏</span>
+          </div>
+        </div>
+        <label class="music-upload-label">上传本地MP3音乐
+          <input type="file" id="musicUpload" accept="audio/mpeg,audio/mp3" hidden>
+        </label>
+      </section>
+
+      <!-- 右侧：歌曲制作人员信息 -->
+      <section class="right-panel">
+        <div class="song-title-right">
+          <h2 id="rightSongName">生息如梦 La vita e sogno</h2>
+          <p id="rightArtist">HOYO-MiX</p>
+        </div>
+        <div class="info-text-box" id="songInfoText">
+          作曲 Composer: 陈予敏 Arcangelo Chen (HOYO‑MIX)
+          编曲 Arranger: 陈予敏 Arcangelo Chen (HOYO‑MIX)
+          乐队 Orchestra: Budapest Scoring Orchestra / 龙之艺交响乐团 Art of Loong Orchestra
+          古典吉他 Classical Guitar: 范晔 Ye Fan
+          录音棚 Recording Studio: Budapest Scoring / 上海广播大厦 Shanghai Media Group / 52Hz Studio
+          录音师 Recording Engineer: Viktor Szabó / 莫家伟 Jiawei Mo / 黄巍 Zach Huang
+          音频编辑 Editing Engineer: 潘俊宇 Junyu Pan
+          混音师 Mixing Engineer: 黄巍 Zach Huang
+          母带制作 Mastering Engineer: 鸦雀有声 Anzol
+          出品 Produced by: HOYO‑MIX
+        </div>
+      </section>
+    </div>
+
+    <!-- 底部播放控制栏（复刻原图UI） -->
+    <div class="bottom-control-bar">
+      <div class="progress-container">
+        <span id="currentTime">00:00</span>
+        <input type="range" id="progressSlider" min="0" max="100" value="0">
+        <span id="totalTime">00:00</span>
+      </div>
+      <div class="control-btn-group">
+        <button class="btn-loop" id="loopBtn" title="循环模式：列表循环/单曲循环/随机">🔁</button>
+        <button class="btn-prev">⏮</button>
+        <button class="btn-play" id="mainPlayBtn">▶</button>
+        <button class="btn-next">⏭</button>
+        <button class="btn-songlist">≡</button>
+        <button class="btn-lyric">词</button>
+        <button class="btn-fullscreen" id="fullScreenBtn">全屏</button>
+      </div>
+    </div>
+
+    <!-- 右下角悬浮控制窗 -->
+    <div class="float-window" id="floatWin">
+      <div class="float-header">
+        <span>快捷控制</span>
+        <button id="floatToggleBtn">收起</button>
+      </div>
+      <div class="float-btn-group">
+        <button id="floatPlayBtn">▶</button>
+        <button id="floatFullBtn">全屏</button>
+      </div>
+    </div>
+
+    <audio id="audioPlayer" preload="metadata" src="assets/music.mp3">
+      <script src="script.js"></script>
+  </body>
+</html>
+

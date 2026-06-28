@@ -1,0 +1,301 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Microsoft YaHei", system-ui, sans-serif;
+}
+html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    color: #e6f7ff;
+}
+
+/* ========== 本地背景：直接用 assets/1.jpg ========== */
+.deep-sea-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -99;
+    overflow: hidden;
+}
+.bg-video {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    /* 本地读取你放的 1.jpg */
+    background: url(assets/1.jpg) no-repeat center;
+    background-size: cover;
+    animation: bg-pan 25s ease-in-out infinite alternate;
+}
+@keyframes bg-pan {
+    0% { transform: scale(1.02) translate(0, 0); }
+    100% { transform: scale(1.06) translate(-10px, -8px); }
+}
+/* 海面透光动态光束叠加层 */
+.deep-sea-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 22% 10%, rgba(140, 200, 255, 0.25) 0%, transparent 42%),
+    radial-gradient(ellipse at 78% 35%, rgba(110, 185, 240, 0.16) 0%, transparent 38%),
+    radial-gradient(ellipse at 50% 72%, rgba(80, 160, 220, 0.09) 0%, transparent 48%);
+    animation: ray-shift 9s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+@keyframes ray-shift {
+    0% { opacity: 0.55; transform: translateY(0px); }
+    100% { opacity: 0.95; transform: translateY(-24px); }
+}
+
+/* ========== 本地高清海洋生物：全部读取assets文件夹 ========== */
+.sea-creatures-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.fish, .coral, .kun {
+    position: absolute;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.85;
+}
+/* 鱼：本地 fish.png，鱼头朝右，scaleX(-1)镜像 → 向左游动 */
+.fish {
+    width: 55px;
+    height: 32px;
+    background-image: url(assets/fish.png);
+    transform: scaleX(-1);
+}
+/* 本地珊瑚 */
+.coral {
+    width: 70px;
+    height: 90px;
+    background-image: url(assets/coral.png);
+    bottom: 0;
+}
+/* 本地鲲 */
+.kun {
+    width: 180px;
+    height: 100px;
+    background-image: url(assets/kun.png);
+    top: 58%;
+}
+
+/* ========== 游动动画：全部从右往左 ========== */
+@keyframes swim-fish {
+    0% { transform: translateX(100vw) scaleX(-1) translateY(0); }
+    100% { transform: translateX(-150px) scaleX(-1) translateY(-40px); }
+}
+@keyframes kun-glide {
+    0% { left: 110%; opacity: 0.4; }
+    100% { left: -20%; opacity: 0.8; }
+}
+
+/* ========== 下面播放器UI完全不动，直接复制 ========== */
+.main-wrap {
+    display: grid;
+    width: 100%;
+    height: calc(100vh - 130px);
+    padding: 24px;
+    gap: 32px;
+}
+@media screen and (min-width: 768px) and (orientation: landscape) {
+    .main-wrap {
+        grid-template-columns: 42% 58%;
+    }
+}
+@media screen and (max-width: 767px), (orientation: portrait) {
+    .main-wrap {
+        grid-template-rows: auto 1fr;
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+        padding-bottom: 160px;
+    }
+}
+.left-panel, .right-panel {
+    background: rgba(8, 40, 82, 0.42);
+    backdrop-filter: blur(16px);
+    border-radius: 20px;
+    border: 1px solid rgba(160, 210, 255, 0.24);
+    padding: 28px;
+    overflow-y: auto;
+}
+.cover-wrap {
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto 24px;
+    position: relative;
+}
+.song-cover {
+    width: 100%;
+    aspect-ratio: 1/1;
+    border-radius: 14px;
+    object-fit: cover;
+    box-shadow: 0 0 36px rgba(90, 170, 240, 0.36);
+}
+.cover-upload-label {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 5px 14px;
+    background: rgba(0, 140, 210, 0.55);
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+}
+.left-song-title {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.left-song-title h2 {
+    font-size: 22px;
+    color: #f0f9ff;
+    margin-bottom: 6px;
+}
+.left-song-title p {
+    color: #b0d8f8;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+.tag-group {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+.tag {
+    padding: 3px 10px;
+    background: rgba(60, 150, 220, 0.3);
+    border-radius: 12px;
+    font-size: 12px;
+}
+.music-upload-label {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    background: rgba(0, 130, 200, 0.4);
+    border-radius: 12px;
+    margin: 20px 0;
+    cursor: pointer;
+    transition: 0.25s;
+}
+.music-upload-label:hover {
+    background: rgba(0, 130, 200, 0.7);
+}
+.song-title-right {
+    margin-bottom: 30px;
+    text-align: center;
+}
+.song-title-right h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+.song-title-right p {
+    color: #a8d4f5;
+}
+.info-text-box {
+    white-space: pre-line;
+    line-height: 2;
+    font-size: 14px;
+    color: #c0e0f8;
+}
+.bottom-control-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 16px 28px;
+    background: linear-gradient(to top, rgba(3, 18, 40, 0.92), transparent);
+}
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+.progress-container span {
+    font-size: 12px;
+    color: #b8dcf7;
+    min-width: 40px;
+}
+#progressSlider {
+    flex: 1;
+    height: 5px;
+    -webkit-appearance: none;
+    background: rgba(150, 200, 240, 0.25);
+    border-radius: 3px;
+}
+#progressSlider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #60c0ff;
+}
+.control-btn-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+}
+.control-btn-group button {
+    background: transparent;
+    border: none;
+    color: #e6f7ff;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.btn-play {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(70, 160, 230, 0.4) !important;
+    font-size: 28px !important;
+}
+.float-window {
+    position: fixed;
+    right: 20px;
+    bottom: 160px;
+    width: 170px;
+    background: rgba(6, 32, 60, 0.58);
+    backdrop-filter: blur(14px);
+    border-radius: 14px;
+    border: 1px solid rgba(140, 200, 255, 0.22);
+    padding: 12px;
+    z-index: 999;
+    transition: height 0.3s ease;
+}
+.float-window.close {
+    height: 42px;
+    overflow: hidden;
+}
+.float-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+#floatToggleBtn {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 12px;
+    cursor: pointer;
+}
+.float-btn-group {
+    display: flex;
+    gap: 10px;
+}
+.float-btn-group button {
+    flex: 1;
+    padding: 7px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(70, 160, 230, 0.35);
+    color: white;
+    cursor: pointer;
+}
+
